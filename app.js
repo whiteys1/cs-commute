@@ -20,7 +20,10 @@
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
   const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+  // ``` 로 감싼 부분은 여러 줄 코드 블록, ` 로 감싼 부분은 한 줄 코드로 표시한다.
+  const fmt = s => esc(s).split('```').map((p, i) => i % 2
+    ? `<pre>${p.replace(/^\n|\n$/g, '')}</pre>`
+    : p.replace(/^\n|\n$/g, '').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>')).join('');
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const subjName = id => (CS.subjects.find(s => s.id === id) || {}).name || id;
   const pool = () => CS.items.filter(x => !S.subj.length || S.subj.includes(x.s));
