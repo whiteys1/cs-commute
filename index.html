@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>출퇴근 CS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="출퇴근 CS">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<nav id="tabs">
+  <button data-act="tab" data-v="home"><span>◉</span>오늘</button>
+  <button data-act="tab" data-v="notes"><span>✎</span>오답노트</button>
+  <button data-act="tab" data-v="stats"><span>▤</span>통계</button>
+</nav>
+
+<script>
+// 문제 저장소. data/*.js 파일이 CS.add(...)로 문제를 등록한다.
+// 문제 형식: 객관식 {c:소주제, q:문제, o:[정답, 오답, 오답, 오답], e:해설}  ← 정답은 항상 첫 번째(화면에서 섞임)
+//           카드   {c:소주제, q:질문, a:모범 답안}
+window.CS = {
+  subjects: [], items: [],
+  add(id, name, list) {
+    this.subjects.push({ id, name });
+    for (const x of list) {
+      let h = 5381;
+      for (let i = 0; i < x.q.length; i++) h = ((h << 5) + h + x.q.charCodeAt(i)) >>> 0;
+      x.s = id; x.id = id + '-' + h.toString(36);
+      this.items.push(x);
+    }
+  }
+};
+</script>
+<script src="data/os.js"></script>
+<script src="data/network.js"></script>
+<script src="data/db.js"></script>
+<script src="data/ds.js"></script>
+<script src="data/java.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
